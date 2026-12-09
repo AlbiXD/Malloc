@@ -4,17 +4,15 @@
 #include <sys/mman.h>
 
 struct meta_data{
+	uint64_t prev_size;
 	uint64_t size;
-	uint8_t is_free;
-	struct meta_data *next;
 };
 
-struct heap{
-	uint64_t bytes_allocated;
+struct heap_info{
 	void* ptr;
 };
 
 
-void *malloc(uint64_t bytes);
+void *my_malloc(uint64_t bytes);
 void free(void *ptr);
 #endif
